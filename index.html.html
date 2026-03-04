@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Djiby NDIAYE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Fira+Code:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0a0a0f;
+  --bg2:     #111118;
+  --bg3:     #16161f;
+  --border:  rgba(255,255,255,0.07);
+  --ink:     #f0eee8;
+  --ink2:    #a0a0b8;
+  --muted:   #555570;
+  --c1: #ff4d6d;
+  --c2: #ffb347;
+  --c3: #00e5a0;
+  --c4: #6c7fff;
+  --c5: #ff5fcf;
+  --c6: #38d9f5;
+  --font-head: 'Unbounded', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); overflow-x: hidden; }
+
+/* GRAIN */
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03; pointer-events: none; z-index: 999;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 3.5rem;
+  background: rgba(10,10,15,0.9); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-head); font-size: 0.85rem; font-weight: 700;
+  letter-spacing: -0.02em; text-decoration: none; color: var(--ink);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c4); animation: dotColor 3s infinite; }
+@keyframes dotColor {
+  0%{background:var(--c4)} 25%{background:var(--c1)} 50%{background:var(--c3)} 75%{background:var(--c2)} 100%{background:var(--c4)}
+}
+.nav-links { display: flex; align-items: center; gap: 0.2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
+  text-decoration: none; padding: 0.4rem 0.9rem;
+  border: 1px solid transparent; border-radius: 100px; transition: all 0.2s; letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--ink); border-color: var(--border); }
+.nav-hire {
+  font-family: var(--font-head); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 0.6rem 1.4rem;
+  background: linear-gradient(135deg, var(--c4), var(--c5));
+  color: #fff; border-radius: 100px; text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 0 20px rgba(108,127,255,0.3);
+}
+.nav-hire:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(108,127,255,0.5); }
+
+/* HERO */
+#hero {
+  min-height: 100vh; padding: 10rem 3.5rem 0;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+}
+/* Grid bg */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(108,127,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108,127,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 100%);
+}
+.blob { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: floatBlob 9s ease-in-out infinite; }
+.blob-1 { width: 600px; height: 600px; background: rgba(108,127,255,0.18); top: -15%; right: -10%; }
+.blob-2 { width: 500px; height: 500px; background: rgba(255,77,109,0.12); bottom: -10%; left: -5%; animation-delay: -4s; }
+.blob-3 { width: 350px; height: 350px; background: rgba(0,229,160,0.1); top: 35%; right: 20%; animation-delay: -7s; }
+@keyframes floatBlob {
+  0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(25px,-25px) scale(1.06)} 66%{transform:translate(-20px,15px) scale(0.94)}
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 1050px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.4rem 1rem 0.4rem 0.5rem;
+  background: rgba(108,127,255,0.1);
+  border: 1px solid rgba(108,127,255,0.3);
+  border-radius: 100px;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink2);
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: slideIn 0.7s 0.1s ease forwards;
+}
+.badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c3); animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(3rem, 7.5vw, 7rem);
+  font-weight: 900; line-height: 0.9; letter-spacing: -0.04em;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: slideIn 0.7s 0.25s ease forwards;
+}
+.name-first { display: block; color: var(--ink); }
+.name-last {
+  display: block;
+  background: linear-gradient(135deg, var(--c4) 0%, var(--c5) 50%, var(--c1) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.name-dot { color: var(--c3); -webkit-text-fill-color: var(--c3); }
+
+.hero-row {
+  display: flex; align-items: flex-end; gap: 3rem;
+  opacity: 0; animation: slideIn 0.7s 0.45s ease forwards;
+}
+.hero-desc { font-size: 0.95rem; color: var(--ink2); line-height: 1.85; max-width: 500px; }
+.hero-desc strong { color: var(--ink); font-weight: 600; }
+.hero-btns { display: flex; gap: 0.8rem; flex-shrink: 0; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  background: linear-gradient(135deg, var(--c4), var(--c5));
+  color: #fff; font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  text-decoration: none; border-radius: 4px;
+  box-shadow: 0 0 30px rgba(108,127,255,0.3);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translate(-3px,-3px); box-shadow: 0 0 50px rgba(108,127,255,0.5); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  background: transparent; color: var(--ink2);
+  font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  text-decoration: none; border: 1px solid var(--border); border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--ink); }
+
+@keyframes slideIn { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* MARQUEE */
+.marquee-wrap {
+  overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; background: var(--bg2); margin-top: 5rem; position: relative; z-index: 1;
+}
+.marquee-track { display: flex; animation: marquee 22s linear infinite; width: max-content; }
+.marquee-item {
+  display: flex; align-items: center; gap: 1.5rem; padding: 0 2rem;
+  font-family: var(--font-head); font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap;
+}
+.marquee-sep { color: var(--c4); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* SECTIONS */
+section { position: relative; z-index: 1; }
+.container { padding: 7rem 3.5rem; }
+.section-label {
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.section-label::before { content: ''; display: inline-block; width: 18px; height: 1px; background: var(--c4); }
+.section-title {
+  font-family: var(--font-head); font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 4rem;
+}
+
+/* ABOUT */
+#about { background: var(--bg); border-top: 1px solid var(--border); }
+.about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: start; }
+.about-text { font-size: 0.95rem; line-height: 1.9; color: var(--ink2); margin-bottom: 1.5rem; }
+.about-text strong { color: var(--ink); font-weight: 600; }
+.about-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; }
+.chip {
+  font-family: var(--font-mono); font-size: 0.68rem; padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border); border-radius: 100px; color: var(--muted);
+  background: var(--bg2); transition: all 0.2s; cursor: default;
+}
+.chip:hover { color: var(--ink); border-color: rgba(255,255,255,0.2); }
+.chip.c1{border-color:rgba(255,77,109,0.3);color:var(--c1)}
+.chip.c4{border-color:rgba(108,127,255,0.3);color:var(--c4)}
+.chip.c3{border-color:rgba(0,229,160,0.3);color:var(--c3)}
+.chip.c2{border-color:rgba(255,179,71,0.3);color:var(--c2)}
+
+.about-right { display: flex; flex-direction: column; gap: 1rem; }
+.info-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.3rem 1.5rem 1.3rem 2rem; position: relative; overflow: hidden;
+  transition: border-color 0.2s;
+}
+.info-card:hover { border-color: rgba(108,127,255,0.2); }
+.info-card-accent { position: absolute; top: 0; left: 0; bottom: 0; width: 3px; border-radius: 8px 0 0 8px; }
+.info-card-label {
+  font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem;
+}
+.info-card-value { font-family: var(--font-head); font-size: 0.95rem; font-weight: 700; letter-spacing: -0.02em; }
+
+/* ISI badge */
+.isi-badge {
+  display: flex; align-items: center; gap: 0.8rem;
+  background: rgba(108,127,255,0.06); border: 1px solid rgba(108,127,255,0.2);
+  border-radius: 8px; padding: 1rem 1.2rem; margin-top: 2rem;
+}
+.isi-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c4); flex-shrink: 0; }
+.isi-badge-text { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink2); line-height: 1.6; }
+.isi-badge-text strong { color: var(--ink); }
+
+/* PROJECTS */
+#projects { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.projects-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.project-item {
+  background: var(--bg3); padding: 2.2rem 2.5rem;
+  display: grid; grid-template-columns: 70px 1fr auto;
+  align-items: center; gap: 2rem; text-decoration: none; color: inherit;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+  position: relative; overflow: hidden;
+}
+.project-item:last-child { border-bottom: none; }
+.project-item::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  transform: scaleY(0); transition: transform 0.25s; transform-origin: bottom;
+}
+.project-item.p1::before{background:var(--c1)}
+.project-item.p2::before{background:var(--c4)}
+.project-item.p3::before{background:var(--c3)}
+.project-item.p4::before{background:var(--c2)}
+.project-item:hover { background: rgba(255,255,255,0.03); }
+.project-item:hover::before { transform: scaleY(1); }
+
+.project-num-big {
+  font-family: var(--font-head); font-size: 2.5rem; font-weight: 900;
+  color: rgba(255,255,255,0.05); line-height: 1; letter-spacing: -0.04em;
+}
+.project-title { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.project-desc { font-size: 0.83rem; color: var(--ink2); line-height: 1.7; margin-bottom: 0.9rem; max-width: 550px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ptag { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.18rem 0.65rem; border-radius: 3px; border: 1px solid; letter-spacing: 0.03em; }
+.ptag.red{border-color:rgba(255,77,109,0.3);color:var(--c1);background:rgba(255,77,109,0.06)}
+.ptag.blue{border-color:rgba(108,127,255,0.3);color:var(--c4);background:rgba(108,127,255,0.06)}
+.ptag.green{border-color:rgba(0,229,160,0.3);color:var(--c3);background:rgba(0,229,160,0.06)}
+.ptag.orange{border-color:rgba(255,179,71,0.3);color:var(--c2);background:rgba(255,179,71,0.06)}
+.ptag.pink{border-color:rgba(255,95,207,0.3);color:var(--c5);background:rgba(255,95,207,0.06)}
+.project-arrow { font-size: 1.4rem; color: var(--muted); transition: color 0.2s, transform 0.2s; flex-shrink: 0; }
+.project-item:hover .project-arrow { color: var(--ink); transform: translate(4px,-4px); }
+
+/* SKILLS */
+#skills { background: var(--bg); border-top: 1px solid var(--border); }
+.skills-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.skill-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1.8rem; transition: border-color 0.25s, transform 0.2s;
+}
+.skill-card:hover { transform: translateY(-4px); }
+.skill-card.s1:hover{border-color:rgba(108,127,255,0.4)}
+.skill-card.s2:hover{border-color:rgba(255,77,109,0.4)}
+.skill-card.s3:hover{border-color:rgba(0,229,160,0.4)}
+.skill-card.s4:hover{border-color:rgba(255,179,71,0.4)}
+.skill-card.s5:hover{border-color:rgba(255,95,207,0.4)}
+.skill-card.s6:hover{border-color:rgba(56,217,245,0.4)}
+.skill-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; }
+.skill-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; border: 1px solid var(--border); background: var(--bg3);
+}
+.skill-level { font-family: var(--font-head); font-size: 1.8rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+.skill-card-name { font-family: var(--font-head); font-size: 0.88rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.skill-items-list { display: flex; flex-direction: column; gap: 0.45rem; }
+.skill-li { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+.skill-li::before { content: '▸'; font-size: 0.55rem; color: var(--c4); }
+.skill-card.wide { grid-column: span 2; }
+.skill-card.wide .skill-items-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 2rem; }
+
+/* CONTACT */
+#contact { background: var(--bg2); border-top: 1px solid var(--border); }
+.contact-big {
+  font-family: var(--font-head); font-size: clamp(2.5rem, 5.5vw, 5rem);
+  font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 3rem;
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--c4), var(--c5));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.contact-left p { font-size: 0.95rem; color: var(--ink2); line-height: 1.85; margin-bottom: 2.5rem; }
+.contact-email {
+  font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  text-decoration: none; border-bottom: 2px solid var(--c4); padding-bottom: 2px;
+  transition: color 0.2s; margin-bottom: 2rem; display: inline-block;
+}
+.contact-email:hover { color: var(--c4); }
+.socials { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.social-btn {
+  font-family: var(--font-head); font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase; padding: 0.55rem 1.2rem;
+  border: 1px solid var(--border); color: var(--muted);
+  text-decoration: none; border-radius: 100px; transition: all 0.2s;
+}
+.social-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--ink); background: rgba(255,255,255,0.04); }
+
+.cinfo-blocks { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+.cinfo {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1rem 1.3rem; display: flex; align-items: center; gap: 1rem;
+  transition: border-color 0.2s;
+}
+.cinfo:hover { border-color: rgba(108,127,255,0.25); }
+.cinfo-icon { font-size: 1.1rem; width: 32px; text-align: center; }
+.cinfo-label { font-family: var(--font-mono); font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+.cinfo-val { font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; }
+
+.contact-form-wrap {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 2rem;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-label { font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem; }
+.form-input, .form-textarea {
+  width: 100%; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px;
+  padding: 0.8rem 1rem; color: var(--ink); font-family: var(--font-body); font-size: 0.88rem;
+  outline: none; transition: border-color 0.2s; resize: none;
+}
+.form-input:focus, .form-textarea:focus { border-color: rgba(108,127,255,0.5); box-shadow: 0 0 0 3px rgba(108,127,255,0.08); }
+.form-textarea { min-height: 110px; }
+.form-submit {
+  font-family: var(--font-head); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(135deg, var(--c4), var(--c5));
+  color: #fff; border: none; border-radius: 4px; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 0 20px rgba(108,127,255,0.25);
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(108,127,255,0.45); }
+
+footer {
+  background: var(--bg); border-top: 1px solid var(--border);
+  padding: 1.8rem 3.5rem; display: flex; justify-content: space-between; align-items: center;
+}
+.footer-text { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); }
+.footer-text span { color: var(--c3); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1{transition-delay:0.1s} .reveal-delay-2{transition-delay:0.2s}
+
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .container { padding: 5rem 1.5rem; }
+  #hero { padding: 9rem 1.5rem 0; }
+  .hero-row { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .project-item { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+  .project-arrow { display: none; }
+  .skills-layout { grid-template-columns: 1fr 1fr; }
+  .skill-card.wide { grid-column: span 2; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo"><span class="nav-logo-dot"></span>djiby.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-hire">Me contacter ↗</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Étudiant L2IAGE · Groupe ISI · Dakar, Sénégal 🇸🇳
+    </div>
+    <h1 class="hero-title">
+      <span class="name-first">Djiby</span>
+      <span class="name-last">NDIAYE<span class="name-dot">.</span></span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-desc">
+        Étudiant en <strong>L2 Informatique appliquée à la Gestion des Entreprises</strong> au Groupe ISI. Passionné par le <strong>développement logiciel</strong>, les <strong>bases de données</strong> et les technologies au service des organisations.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">Voir mes projets ↗</a>
+        <a href="#contact" class="btn-ghost">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Informatique de Gestion <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Développement Web <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Base de Données <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Algorithmique <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Systèmes d'Information <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Java · Python · HTML/CSS <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Réseaux &amp; Sécurité <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Groupe ISI Dakar <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Informatique de Gestion <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Développement Web <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Base de Données <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Algorithmique <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Systèmes d'Information <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Java · Python · HTML/CSS <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Réseaux &amp; Sécurité <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Groupe ISI Dakar <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label reveal">01 — À propos</div>
+    <h2 class="section-title reveal">Qui suis-je ?</h2>
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <p class="about-text">Je suis <strong>Djiby NDIAYE</strong>, étudiant en <strong>2ème année de Licence en Informatique appliquée à la Gestion des Entreprises</strong> au Groupe ISI de Dakar. Né le 02 décembre 2003 à Guédiawaye.</p>
+        <p class="about-text">Curieux et motivé, je construis des compétences solides en <strong>développement d'applications</strong>, <strong>bases de données</strong> et <strong>systèmes d'information</strong>. Mon objectif : mettre la technologie au service de la performance des entreprises.</p>
+        <p class="about-text">En dehors des cours, je travaille sur des projets personnels pour approfondir mes acquis et explorer le <strong>développement web</strong> ainsi que la <strong>gestion de données</strong>.</p>
+        <div class="about-chips">
+          <span class="chip c4">Développement Web</span>
+          <span class="chip c1">Base de Données</span>
+          <span class="chip c3">Algorithmique</span>
+          <span class="chip">Gestion d'Entreprise</span>
+          <span class="chip c2">Systèmes d'Info</span>
+          <span class="chip c4">Java / Python</span>
+          <span class="chip c1">HTML / CSS / JS</span>
+          <span class="chip c3">Réseaux</span>
+        </div>
+        <div class="isi-badge">
+          <div class="isi-badge-dot"></div>
+          <div class="isi-badge-text">
+            <strong>Groupe ISI</strong> — Institut Supérieur d'Informatique · Dakar<br>
+            N° étudiant : 411-25-4950/ISI · Filière : L2IAGE
+          </div>
+        </div>
+      </div>
+      <div class="about-right reveal reveal-delay-1">
+        <div class="info-card"><div class="info-card-accent" style="background:var(--c4)"></div><div class="info-card-label">Nom complet</div><div class="info-card-value">Djiby NDIAYE</div></div>
+        <div class="info-card"><div class="info-card-accent" style="background:var(--c1)"></div><div class="info-card-label">Formation</div><div class="info-card-value">L2 IAGE — Groupe ISI</div></div>
+        <div class="info-card"><div class="info-card-accent" style="background:var(--c3)"></div><div class="info-card-label">Année académique</div><div class="info-card-value">2025 – 2026</div></div>
+        <div class="info-card"><div class="info-card-accent" style="background:var(--c2)"></div><div class="info-card-label">Localisation</div><div class="info-card-value">Guédiawaye, Dakar 🇸🇳</div></div>
+        <div class="info-card"><div class="info-card-accent" style="background:var(--c5)"></div><div class="info-card-label">Date de naissance</div><div class="info-card-value">02 décembre 2003</div></div>
+        <div class="info-card"><div class="info-card-accent" style="background:var(--c3)"></div><div class="info-card-label">Statut</div><div class="info-card-value">Étudiant · Open to stage ✓</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">02 — Projets</div>
+    <h2 class="section-title reveal">Ce que j'ai réalisé</h2>
+    <div class="projects-list reveal">
+      <a href="#" class="project-item p1">
+        <div class="project-num-big">01</div>
+        <div class="project-body">
+          <div class="project-title">Application de Gestion de Stock</div>
+          <div class="project-desc">Application desktop permettant à une PME de gérer ses stocks en temps réel : entrées/sorties, alertes de rupture, historique et rapports PDF.</div>
+          <div class="project-tags"><span class="ptag blue">Java</span><span class="ptag green">MySQL</span><span class="ptag orange">JavaFX</span><span class="ptag blue">JDBC</span></div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+      <a href="#" class="project-item p2">
+        <div class="project-num-big">02</div>
+        <div class="project-body">
+          <div class="project-title">Site Web Vitrine — Entreprise locale</div>
+          <div class="project-desc">Conception et développement d'un site web responsive pour une entreprise de Dakar : services, galerie, formulaire de contact et intégration Google Maps.</div>
+          <div class="project-tags"><span class="ptag red">HTML/CSS</span><span class="ptag orange">JavaScript</span><span class="ptag blue">Bootstrap</span><span class="ptag green">PHP</span></div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+      <a href="#" class="project-item p3">
+        <div class="project-num-big">03</div>
+        <div class="project-body">
+          <div class="project-title">Système de Gestion Scolaire</div>
+          <div class="project-desc">Mini-ERP scolaire : gestion des étudiants, inscriptions, notes et bulletins. Projet académique réalisé en binôme dans le cadre du cours de Génie Logiciel.</div>
+          <div class="project-tags"><span class="ptag blue">Java</span><span class="ptag green">PostgreSQL</span><span class="ptag orange">UML</span><span class="ptag pink">Merise</span></div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+      <a href="#" class="project-item p4">
+        <div class="project-num-big">04</div>
+        <div class="project-body">
+          <div class="project-title">Dashboard Analytique — Ventes</div>
+          <div class="project-desc">Tableau de bord interactif visualisant les données de ventes : chiffre d'affaires, top produits, évolution mensuelle. Réalisé avec Python et Dash.</div>
+          <div class="project-tags"><span class="ptag red">Python</span><span class="ptag blue">Pandas</span><span class="ptag green">Dash</span><span class="ptag orange">Plotly</span></div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">03 — Compétences</div>
+    <h2 class="section-title reveal">Mon stack technique</h2>
+    <div class="skills-layout">
+      <div class="skill-card s1 reveal">
+        <div class="skill-card-top">
+          <div class="skill-icon">💻</div>
+          <div class="skill-level" style="color:var(--c4)">70</div>
+        </div>
+        <div class="skill-card-name">Développement Web</div>
+        <div class="skill-items-list">
+          <div class="skill-li">HTML5 / CSS3</div>
+          <div class="skill-li">JavaScript</div>
+          <div class="skill-li">Bootstrap</div>
+          <div class="skill-li">PHP / Laravel (bases)</div>
+        </div>
+      </div>
+      <div class="skill-card s2 reveal reveal-delay-1">
+        <div class="skill-card-top">
+          <div class="skill-icon">☕</div>
+          <div class="skill-level" style="color:var(--c1)">75</div>
+        </div>
+        <div class="skill-card-name">Programmation</div>
+        <div class="skill-items-list">
+          <div class="skill-li">Java (POO)</div>
+          <div class="skill-li">Python</div>
+          <div class="skill-li">Algorithmique</div>
+          <div class="skill-li">C (bases)</div>
+        </div>
+      </div>
+      <div class="skill-card s3 reveal reveal-delay-2">
+        <div class="skill-card-top">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-level" style="color:var(--c3)">72</div>
+        </div>
+        <div class="skill-card-name">Bases de Données</div>
+        <div class="skill-items-list">
+          <div class="skill-li">MySQL / PostgreSQL</div>
+          <div class="skill-li">SQL avancé</div>
+          <div class="skill-li">Merise / MCD-MLD</div>
+          <div class="skill-li">JDBC</div>
+        </div>
+      </div>
+      <div class="skill-card s4 wide reveal">
+        <div class="skill-card-top">
+          <div class="skill-icon">📊</div>
+          <div class="skill-level" style="color:var(--c2)">68</div>
+        </div>
+        <div class="skill-card-name">Gestion &amp; Systèmes d'Information</div>
+        <div class="skill-items-list">
+          <div class="skill-li">Analyse Merise / UML</div>
+          <div class="skill-li">Comptabilité informatisée</div>
+          <div class="skill-li">Gestion de projet (Gantt)</div>
+          <div class="skill-li">ERP (notions)</div>
+          <div class="skill-li">Excel avancé</div>
+          <div class="skill-li">Modélisation des processus</div>
+        </div>
+      </div>
+      <div class="skill-card s5 reveal">
+        <div class="skill-card-top">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-level" style="color:var(--c5)">60</div>
+        </div>
+        <div class="skill-card-name">Réseaux &amp; Sécurité</div>
+        <div class="skill-items-list">
+          <div class="skill-li">Protocoles TCP/IP</div>
+          <div class="skill-li">Architecture réseau</div>
+          <div class="skill-li">Linux (bases)</div>
+          <div class="skill-li">Sécurité informatique</div>
+        </div>
+      </div>
+      <div class="skill-card s6 reveal reveal-delay-1">
+        <div class="skill-card-top">
+          <div class="skill-icon">🛠️</div>
+          <div class="skill-level" style="color:var(--c6)">65</div>
+        </div>
+        <div class="skill-card-name">Outils &amp; Méthodes</div>
+        <div class="skill-items-list">
+          <div class="skill-li">Git / GitHub</div>
+          <div class="skill-li">VS Code / IntelliJ</div>
+          <div class="skill-li">Figma (bases UI)</div>
+          <div class="skill-li">Méthodes Agile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">04 — Contact</div>
+    <h2 class="contact-big reveal">Construisons<br>quelque chose <span class="gradient-text">ensemble.</span></h2>
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <p>Un projet à réaliser, un stage à proposer ou une collaboration ? Je suis toujours partant pour apprendre et contribuer. N'hésitez pas à me contacter !</p>
+        <a href="mailto:contact@groupeisi.com" class="contact-email">contact@groupeisi.com</a>
+        <div class="cinfo-blocks">
+          <div class="cinfo">
+            <div class="cinfo-icon">📞</div>
+            <div><div class="cinfo-label">Téléphone</div><div class="cinfo-val">+221 78 460 92 42</div></div>
+          </div>
+          <div class="cinfo">
+            <div class="cinfo-icon">📍</div>
+            <div><div class="cinfo-label">Localisation</div><div class="cinfo-val">Guédiawaye, Dakar, Sénégal</div></div>
+          </div>
+          <div class="cinfo">
+            <div class="cinfo-icon">🎓</div>
+            <div><div class="cinfo-label">Institution</div><div class="cinfo-val">Groupe ISI · L2IAGE · 411-25-4950</div></div>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="#" class="social-btn">GitHub</a>
+          <a href="#" class="social-btn">LinkedIn</a>
+          <a href="https://www.groupeisi.com" target="_blank" class="social-btn">Site ISI ↗</a>
+        </div>
+      </div>
+      <div class="contact-right reveal reveal-delay-1">
+        <div class="contact-form-wrap">
+          <div class="form-group">
+            <label class="form-label">Votre nom</label>
+            <input type="text" class="form-input" placeholder="Nom complet">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Votre message..."></textarea>
+          </div>
+          <button class="form-submit">Envoyer le message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 2026 — <span>Djiby NDIAYE</span> · L2IAGE · Groupe ISI Dakar</div>
+  <div class="footer-text">Fait avec <span>♥</span> depuis Guédiawaye 🇸🇳</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
